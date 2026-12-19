@@ -1,0 +1,120 @@
+# Database
+
+The database runs on Supabase (PostgreSQL). This document describes the tables and the security rules we plan to use.
+
+## Tables
+
+| Table | Purpose |
+|---|---|
+| manufacturers | Companies that make drugs |
+| drugs | One row per registered product |
+| drug_codes | Barcodes and QR values linked to a drug |
+| scans | Anonymous log of scans with a rounded area |
+| reports | Suspicious product reports with location and photos |
+| profiles | Role of each account: admin, authority or viewer |
+
+## Relationships
+
+```
+manufacturers 1 --- many drugs
+drugs         1 --- many drug_codes
+drugs         1 --- many scans    (optional link)
+drugs         1 --- many reports  (optional link)
+auth.users    1 --- 1    profiles
+```
+
+## drugs
+
+| Column | Description |
+|---|---|
+| brand_name | Name as printed on the pack |
+| generic_name | Active ingredient |
+| strength | For example 500 mg |
+| dosage_form | Tablet, syrup, injection and so on |
+| manufacturer_id | Link to manufacturers |
+| importer | Importer or distributor, if printed |
+| dpml_status | registered, withdrawn or unconfirmed |
+| dpml_reference | Reference as shown in the official list |
+| intended_users | Who the drug is made for |
+| side_effects_common | Common side effects |
+| side_effects_serious | Serious side effects |
+| warnings | Short warnings |
+| dosage_info | General guidance only |
+| source_notes | Where the information came from |
+| last_checked | Date the row was verified |
+
+## drug_codes
+
+| Column | Description |
+|---|---|
+| drug_id | Link to drugs |
+| code_value | The code exactly as scanned (unique) |
+| code_type | EAN13, GS1_DATAMATRIX, QR or OTHER |
+
+## reports
+
+| Column | Description |
+|---|---|
+| code_value | Code that was scanned |
+| drug_id | Optional link to a known drug |
+| latitude, longitude | Location of the report |
+| bought_at | Pharmacy or seller, visible to staff only |
+| batch_number | Batch printed on the pack |
+| notes | Free text from the reporter |
+| photo_urls | Paths of photos in private storage |
+| contact | Optional contact detail |
+| reporter_id | Signed-in user who sent the report |
+| status | new, under_review, confirmed, cleared, dismissed |
+
+## Security rules (Row Level Security)
+
+| Table | Who can read | Who can write |
+|---|---|---|
+| drugs, manufacturers, drug_codes | Everyone | Admin only |
+| scans | Admin and authority | Anyone (insert only) |
+| reports | Admin and authority | Signed-in users insert, staff update status |
+| profiles | Own row, admin reads all | Admin only |
+
+Example policy for reports:
+
+```sql
+alter table reports enable row level security;
+
+create policy "insert reports" on reports for insert to authenticated
+  with check (auth.uid() = reporter_id);
+
+create policy "staff read reports" on reports for select using (
+  exists (select 1 from profiles p
+          where p.id = auth.uid() and p.role in ('admin','authority')));
+```
+
+## Useful queries
+
+Look up a drug by scanned code:
+
+```sql
+select d.*, m.name as manufacturer, m.country
+from drug_codes c
+join drugs d on d.id = c.drug_id
+left join manufacturers m on m.id = d.manufacturer_id
+where c.code_value = $1;
+```
+
+Find hotspots, meaning three or more reports of one code in the same area:
+
+```sql
+select code_value, round(latitude,2) as lat, round(longitude,2) as lng,
+       count(*) as n
+from reports
+where created_at > now() - interval '30 days' and status <> 'dismissed'
+group by code_value, round(latitude,2), round(longitude,2)
+having count(*) >= 3
+order by n desc;
+```
+
+## Data rules
+
+- We never invent data. If a field is unknown, it stays empty.
+- Reports are never deleted. Their status changes instead, so there is a history.
+- Scans store a rounded area and no personal data.
+- Side-effect and warning text is reviewed by a pharmacist or lecturer before any demo.
