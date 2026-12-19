@@ -1,0 +1,86 @@
+# Features
+
+This document describes what the app does, screen by screen.
+
+## Feature list
+
+| ID | Feature | Priority |
+|---|---|---|
+| F1 | Camera scan and manual code entry | Must |
+| F2 | Read EAN-13, GS1 DataMatrix and QR text | Must |
+| F3 | Database lookup and result states | Must |
+| F4 | Result screen with drug details | Must |
+| F5 | Expiry check and alert | Must |
+| F6 | Packaging checklist and reference photo | Should |
+| F7 | Report form with GPS, photos, bought-at | Must |
+| F8 | Red-pin map | Must |
+| F9 | Authority login and dashboard | Must |
+| F10 | Scan history | Could |
+| F11 | French and English | Should |
+| F12 | Hotspot highlighting | Should |
+| F13 | Repeated serial number detection | Could |
+
+## Results and wording
+
+| State | When it applies | Message |
+|---|---|---|
+| match | Code found, not expired | This product matches a registered drug. Still check the packaging. |
+| not_found | Code not in the database | We could not verify this drug. This does not mean it is fake. Ask a pharmacist. |
+| expired | Expiry date is in the past | This product is past its expiry date. Do not use it. |
+| reported | Three or more recent reports | Other users reported this product. Avoid it until it is checked. |
+
+The app never shows the words "genuine" or "fake" as a verdict. A wrong "genuine" could harm someone, and a wrong "fake" could unfairly damage a real product or business.
+
+## Screens
+
+| Screen | Content |
+|---|---|
+| Home / Scan | Camera view, manual code box, history link, language switch |
+| Result | Colored banner, drug summary, expiry, manufacturer, checklist |
+| Drug details | Ingredient, strength, form, intended users, side effects, warnings |
+| Checklist | Seal, batch, expiry, spelling, logo, pill appearance |
+| Report | Code, location pin, bought-at, batch, notes, up to 3 photos |
+| Sign up and sign in | Email account, needed to send a report |
+| History | Recent scans stored on the phone |
+| Admin login | Email and password for staff |
+| Admin dashboard | Map with red pins, list, filters, counts |
+| Report detail | Photos, notes, status buttons |
+| About | What the app is and is not, data sources, privacy notice |
+
+## User flows
+
+**A scan**
+
+1. Open the app and allow the camera.
+2. Point at the barcode or QR code.
+3. Read the colored result and the drug details.
+4. Use the packaging checklist.
+5. If the result is amber or red, tap Report.
+
+**A report**
+
+1. Sign in or sign up with an email.
+2. Confirm the location and adjust the pin if the product was bought elsewhere.
+3. Add where it was bought, the batch number and up to three photos.
+4. Send. A red pin is created for staff.
+
+**A review by authorities**
+
+1. Log in at the admin page.
+2. See the map and the list of new reports.
+3. Open a report and read the photos and notes.
+4. Set the status: under review, confirmed, cleared or dismissed.
+
+## Reading GS1 codes
+
+A GS1 code is a series of fields. Each begins with an Application Identifier (AI).
+
+| AI | Meaning | Format |
+|---|---|---|
+| (01) | GTIN, the product number | 14 digits |
+| (10) | Batch or lot number | Variable length |
+| (11) | Production date | YYMMDD |
+| (17) | Expiry date | YYMMDD, day 00 means end of month |
+| (21) | Serial number | Variable length |
+
+Many packs may carry only a plain EAN-13 barcode with no batch or expiry inside. In that case the app asks the user to type the expiry date, and the lookup only shows that the code exists in our database.
