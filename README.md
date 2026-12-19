@@ -102,7 +102,7 @@ drug-scanner-app/
 
 ## Team
 
-We are a team of first-year ICT students building this as a course project, supervised by Dr Ebelle at The ICT University. Our roles are described in [docs/TEAM_ROLES.md](docs/TEAM_ROLES.md).
+We are a team of first-year ICT students building this as a course project, at The ICT University. Our roles are described in [docs/TEAM_ROLES.md](docs/TEAM_ROLES.md).
 
 ## Disclaimer
 
