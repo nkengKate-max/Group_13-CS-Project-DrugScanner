@@ -1,0 +1,80 @@
+# Architecture
+
+This document explains how Drug Scanner App is built and how a scan moves through the system.
+
+## Overview
+
+We chose a simple design that a student team can build in six weeks. There is no custom server. The React app talks directly to Supabase, and database security rules decide who can read or write each table.
+
+```
+PHONE BROWSER (React app)
+  Scanner (camera)           -> raw code text
+  parseCode()                -> gtin, batch, expiry, serial
+  verify()                   -> asks Supabase for the drug
+  Result screen              -> match / not found / expired / reported
+  Report form (GPS, photos)  -> saves a report
+
+SUPABASE (cloud)
+  PostgreSQL   drugs, drug_codes, manufacturers, scans, reports, profiles
+  Auth         report senders (email) and staff accounts
+  Storage      report photos (private bucket)
+
+AUTHORITY DASHBOARD (same app, /admin, login required)
+  Leaflet map with red pins, report list, filters, status changes
+```
+
+## How one scan works
+
+1. The user opens the Scan page and allows camera access.
+2. The scanner returns the raw text of the code.
+3. `parseCode(raw)` detects the code type: EAN-13, GS1, or plain QR text.
+4. `verify(parsed)` searches the `drug_codes` table for the code. For GS1 codes it also tries the GTIN converted to EAN-13.
+5. If a drug is found, the app checks the expiry date when one is available.
+6. The app counts recent reports for this code and sets the final state.
+7. The scan is saved in `scans` with a rounded area, never an exact position.
+8. The Result screen shows the state, the drug details and the packaging checklist.
+
+## The result object
+
+Every screen uses the same result object, so the scanner, the result screens and the report form stay in agreement.
+
+```js
+{
+  state: 'match' | 'not_found' | 'expired' | 'reported',
+  code: '6001234567890',
+  parsed: { gtin, batch, expiry, serial },
+  drug: { id, brand_name, generic_name, strength, dosage_form,
+          manufacturer, country, intended_users, side_effects_common,
+          side_effects_serious, warnings, dosage_info } | null,
+  reportCount: 0
+}
+```
+
+## Key technology choices
+
+| Choice | Reason |
+|---|---|
+| React with Vite | Large community and many tutorials |
+| Supabase | Database, login and storage without writing a server |
+| Leaflet with OpenStreetMap | Free, with no billing account needed |
+| Web app, not native app | One code base, works on any phone with a browser |
+
+## Security principles
+
+- Row Level Security is enabled on every table.
+- Only the public anon key is used in the frontend. The service role key is never in the code or on GitHub.
+- Reports and scans cannot be read by the public.
+- The photo bucket is private and photos are shown through signed URLs.
+- Reporting requires an email sign-up, which reduces spam.
+- Scans store only a rounded area, not a precise location or any identity.
+
+## Environment variables
+
+| Variable | Purpose |
+|---|---|
+| VITE_SUPABASE_URL | Address of the Supabase project |
+| VITE_SUPABASE_ANON_KEY | Public key used by the frontend |
+
+## Hosting
+
+The app is deployed from GitHub to Vercel or Netlify. This gives an HTTPS link, which phone cameras require.
