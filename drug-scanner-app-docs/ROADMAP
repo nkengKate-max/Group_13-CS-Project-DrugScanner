@@ -1,0 +1,61 @@
+# Roadmap
+
+Our plan covers six weeks. This document shows what we intend to deliver each week and what we leave for later.
+
+## Milestones
+
+| End of week | Milestone |
+|---|---|
+| 1 | Project set up, database created, everyone can run the app |
+| 2 | First working scan with real data on a phone |
+| 3 | Full result screen and at least 30 drugs in the database |
+| 4 | Reporting works end to end, with red pins on the map |
+| 5 | Dashboard, French and English, and testing complete |
+| 6 | Polish, documentation and presentation |
+
+## Week by week
+
+**Week 1: Setup and foundations**
+- Create the repository and the Supabase project
+- Create the tables and security rules
+- Deploy a blank app to get an HTTPS link
+- Test scanning libraries on two phones
+- Collect the first drug packs and photos
+
+**Week 2: First working scan**
+- Scanner component and manual entry
+- Code reading and database lookup
+- Basic result page
+- Report form layout and sign-up pages
+- Reach 30 drug rows
+
+**Week 3: Complete public experience**
+- Expiry check, scan log and result states
+- Drug details, checklist, history and About pages
+- Photo upload and saving reports
+- Quality check of all data rows
+
+**Week 4: Reporting and map**
+- Authority login and dashboard
+- Map with red pins, list, filters and status changes
+- Hotspot highlighting
+- Full test plan on three phones
+
+**Week 5: Integration and testing**
+- Merge all work and run the security checklist
+- Fix bugs, test edge cases and abuse cases
+- Final test report
+
+**Week 6: Freeze and present**
+- Feature freeze at the start of the week
+- Final report, user guide and slides
+- Two rehearsals and a backup demo recording
+
+## Future work
+
+- Partnership with the DPML and the Ministry of Public Health for live registration data
+- Unique serial number verification with manufacturers
+- A larger database with pharmacist review and regular updates
+- Offline mode and a native mobile app
+- Pharmacist accounts and supplier tracing
+- Image analysis to compare packaging with reference photos
