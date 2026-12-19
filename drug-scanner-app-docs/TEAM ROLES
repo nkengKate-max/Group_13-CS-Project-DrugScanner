@@ -1,0 +1,53 @@
+# Team Roles
+
+We are organized into six roles. Each part of the project has one owner and one backup.
+
+## The six roles
+
+| # | Role | Main responsibilities |
+|---|---|---|
+| 1 | Evina Asa'a(Team Lead), Yvan Pelodji, Nkeng Kate(Project Lead); Database and Security | Plans the weeks, runs meetings, merges code. Builds the database, security rules, login accounts, photo storage and deployment. |
+| 2 | Yvan Pelodji, Harry Mael, Louise-Hervee; Scanner and Verification Logic | Builds the camera scanner and manual entry, reads codes, looks drugs up, checks expiry, decides which result the user sees. |
+| 3 | Yvan Pelodji, Ejimbeo John and Nkeng Kate; Frontend and UI/UX | Builds all public screens, the design, the mobile layout, and French and English. |
+| 4 | Louise-Hervee, Evans Raphael; Reporting, Map and Dashboard | Builds sign-up, the report form with GPS and photos, the red-pin map and the authority dashboard. |
+| 5 | Harry Mael, Brice and Evina Asa'a; Data Lead | Collects drug packs and information, fills the data template, checks data quality, writes warning texts and disclaimers. |
+| 6 | Louise-Hervee, Echu and Evans Raphael; QA, Documentation and Presentation Lead | Runs tests, keeps the bug list, organizes user tests, writes the report, user guide and slides. |
+
+## Coverage
+
+| Part of the project | Owner | Backup |
+|---|---|---|
+| Planning and coordination | 1 | 6 |
+| Database, security, login, deployment | 1 | 4 |
+| Camera scanning and code reading | 2 | 3 |
+| Lookup, expiry check, result states | 2 | 1 |
+| Public screens and design | 3 | 2 |
+| French and English translation | 3 | 5 |
+| Report form, GPS and photos | 4 | 1 |
+| Red-pin map and authority dashboard | 4 | 1 |
+| Drug data and database content | 5 | 6 |
+| Warning texts and disclaimers | 5 | 6 |
+| Testing and bug tracking | 6 | 5 |
+| Report, user guide and slides | 6 | 5 |
+
+## Shared responsibilities
+
+- Everyone enters a few drugs into the data template in weeks 2 and 3.
+- Everyone reviews at least one teammate's pull request each week.
+- Everyone tests the app on their own phone and reports bugs.
+- Everyone must be able to explain the whole project at the final presentation.
+
+## How we decide
+
+- Technical disagreements: each person explains in two minutes, then we vote. The Team Lead breaks ties.
+- If someone is stuck for more than one hour, they ask the group.
+- If a feature does not fit the time, it moves to future work. We protect the core flow: scan, result, report, map.
+
+## Backup roles
+
+- | 1 | Harry Mael and Louise
+- | 2 | Nkeng Kate and Evina
+- | 3 | Evina and Louise
+- | 4 | Evina and Raphael
+- | 5 | Louise and Yvan
+- | 6 | Yvan and Nkeng Kate
