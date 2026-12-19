@@ -1,0 +1,44 @@
+# Limitations
+
+We want to be clear about what this project can and cannot do.
+
+## What the app cannot do
+
+- **It cannot prove that a drug is counterfeit.** It flags products that could not be verified and collects evidence. Only laboratories and manufacturers can confirm a counterfeit.
+- **It cannot prove that a drug is genuine.** A match means the code exists in our database, nothing more.
+
+## Why a barcode is not enough
+
+On ordinary barcodes, every pack of the same drug carries the same code. A careful counterfeiter can copy a real code onto a fake box, and our lookup would still say "match found".
+
+| Situation | What our app shows |
+|---|---|
+| Genuine pack | Match found |
+| Fake with an invented code | Could not verify |
+| Fake with a copied code | Match found (the app is fooled) |
+
+To reduce this risk we add packaging checks, expiry and batch checks, user reports and hotspot highlighting. The strongest solution is unique serial numbers verified by the manufacturer, which is future work and needs partners.
+
+## Data limits
+
+- Our database is built by us, not by a live link to the DPML.
+- It covers a limited number of common drugs, around 50 to 100.
+- A drug that is not in our list shows "could not verify", even if it is real.
+- Side-effect and warning text is written in simple words from leaflets and reliable references. It must be reviewed by a pharmacist or lecturer and can still contain mistakes.
+- Many packs may have no batch or expiry inside the code.
+
+## Reporting limits
+
+- A report shows where the user was, which is not always where the product was sold. We therefore ask for the place of purchase.
+- Reports are leads to check, not confirmed cases.
+- We have no agreement with authorities yet. The dashboard is a prototype of what authorities could use.
+
+## Privacy
+
+- Scans store only a rounded area and no identity.
+- Reporter identity and seller names are visible to staff only.
+- We will check which Cameroonian data-protection rules apply before any public release.
+
+## Medical safety
+
+The app gives general information only. It is not medical advice and does not give personal doses.
